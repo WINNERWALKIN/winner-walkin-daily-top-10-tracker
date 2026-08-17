@@ -1,0 +1,977 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    META_ROBOTS
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Error 404 - Gooova Fonts</title>
+        <meta name="description" content="PAGE_DESCRIPTION" />
+    <meta name="keywords" content="PAGE_KEYWORDS" />
+    <meta name="author" content="Gooova Fonts" />
+    <meta name="copyright" content="Copyright &copy; 2026 - Gooova Fonts" />
+    <link rel="icon" href="https://font.gooova.com/themes/blue/styles/favicon.svg" sizes="any" type="image/svg+xml">
+    <meta name="theme-color" content="#f4405a" />
+
+    
+    <script data-ad-client="ca-pub-3899062769108568" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+   
+    <link rel="stylesheet" href="https://font.gooova.com/themes/blue/styles/bootstrap/bootstrap.min.css" type="text/css" charset="utf-8" />
+    <link rel="stylesheet" href="https://font.gooova.com/themes/blue/styles/fn-style.css" type="text/css" charset="utf-8" />
+    <link rel="stylesheet" href="https://font.gooova.com/themes/blue/styles/font/css/all.min.css" type="text/css" charset="utf-8" />
+    <link rel="stylesheet" href="https://font.gooova.com/themes/blue/styles/yui_container.css" type="text/css" charset="utf-8" />
+    <link rel="stylesheet" href="https://font.gooova.com/themes/blue/styles/screen.css" typpie="text/css" charset="utf-8" />
+    <link rel="stylesheet" href="https://font.gooova.com/themes/blue/styles/responsive.css" type="text/css" charset="utf-8" />
+    
+    
+    
+        
+    <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> -->
+    <script type="text/javascript" src="https://font.gooova.com/themes/blue/js/jquery-3.6.0.min.js"></script>
+    <script async type="text/javascript" src="https://font.gooova.com/themes/blue/js/scroll.js"></script>
+    
+    
+    
+    
+    <!-- like -->
+    <script type="text/javascript">
+        $(document).on('click', '.heart', function() {
+            //var button    = $(this);
+            id = $(this).attr('id');
+            user_id = $('#id').val();
+            container = $(this).closest('.feed').attr('id');
+
+            var B=id.split("like");
+            var messageID=B[1];
+            var C=parseInt($("#likeCount"+messageID).html());
+            $(this).css("background-position","")
+            var D=$(this).attr("rel");
+
+                if(D === 'like') 
+                {
+                    //$("#likeCount"+messageID).html(C+1);
+                    $(this).addClass("heartAnimation").attr("rel","unlike");
+                    //alert('like');
+                }else{
+                    //$("#likeCount"+messageID).html(C-1);
+                    $(this).removeClass("heartAnimation").attr("rel","like");
+                    $(this).css("background-position","left");
+                    //alert('unlike');
+                }
+            
+            $.ajax({
+                type : "POST",
+                url : "https://font.gooova.com/ajax/like.php",
+                data : {
+                    id : id,
+                    user_id : user_id,
+                    flag1 : 'update'
+                },
+                async : false,
+                success : function(data) {
+                    $('#' + container).find('.score').html(data); //actualiza contador  
+                }
+            }); 
+            
+        });
+    </script>
+
+    <!-- <script src="https://font.gooova.com/themes/blue/js/bootstrap/bootstrap.min.js" type="text/javascript" charset="utf-8" type="text/javascript"></script> -->
+    <script src="https://font.gooova.com/themes/blue/js/bootstrap/bootstrap.bundle.min.js" type="text/javascript" charset="utf-8" type="text/javascript"></script>
+
+    <!-- Combo-handled YUI JS files: http://developer.yahoo.com/yui/articles/hosting/?animation&button&calendar&connectioncore&container&dom&dragdrop&event&json&paginator&MIN -->
+
+
+    <script type="text/javascript" src="https://font.gooova.com/js/yui_combo.js"></script> 
+
+    <script src="https://font.gooova.com/themes/blue/js/cookie.min.js"></script>
+    <!-- <script type="text/javascript" src="https://font.gooova.com/cookie-min.js"></script> -->
+
+    <script>
+        /* site config */
+var web_root = 'https://font.gooova.com';
+var site_image_path = 'https://font.gooova.com/themes/blue/images';
+var site_css_path = 'https://font.gooova.com/themes/blue/styles';
+var site_js_path = 'https://font.gooova.com/themes/blue/js';
+/* translation function */
+function t(key){ 
+l = {
+"home":"home", "problem_adding_comment":"There was a problem adding the comment, please try again later", "admin_users":"admin users", "banned_ips":"banned ips", "site_settings":"site settings", "languages":"languages", "logout":"Logout", "language_details":"Language Details", "are_you_sure_you_want_to_remove_this_ip_ban":"Are you sure you want to remove this IP ban?", "are_you_sure_update_user_status":"Are you sure you want to update the status of this user?", "view":"view", "disable":"disable", "enable":"enable", "error_meta_keywords":"error", "please_enter_your_comment":"Please enter a comment", "ip_address_invalid_try_again":"IP address appears to be invalid, please try again.", "ip_address_already_blocked":"IP address is already in the blocked list.", "error_problem_record":"There was a problem inserting/updating the record, please try again later.", "error_meta_description":"Error", "language_already_in_system":"Language already in the system.", "username_length_invalid":"Username must be between 6-16 characters long.", "password_length_invalid":"Password must be between 6-16 characters long.", "enter_first_name":"Please enter the firstname.", "enter_last_name":"Please enter the lastname.", "enter_email_address":"Please enter the email address.", "entered_email_address_invalid":"The email address you entered appears to be invalid.", "copyright":"Copyright", "support":"Support", "admin_panel":"Admin Panel", "logged_in_as":"Logged in as", "banned_ips_intro":"To ban an IP Address <a href=\"#\" onClick=\"displayBannedIpPopup(); return false;\">click here</a> or delete any existing ones below", "banned_ips_add_banned_ip":"Add banned IP address", "remove":"remove", "ip_address":"IP Address", "ban_from":"Ban From", "notes":"Notes", "add_banned_ip":"Add Banned IP", "error_submitting_form":"There was an error submitting the form, please try again later.", "enter_ip_address_details":"Enter IP Address details", "error_page_name":"Error", "contact_form_thank_you":"Thanks for your submission, a member of the team will get back to you within the next 48 hours.", "submit_contact":"submit content", "your_comments":"Your Comments", "action":"Action", "full_name":"Full Name", "dashboard_intro":"Use the main navigation above to manage this site. A quick overview of the site can be seen below", "dashboard_graph_last_14_days_title":"Font Downloads (last 14 days)", "dashboard_graph_last_12_months_title":"Font Downloads (last 12 months)", "rate_now":"rate now", "active":"active", "disabled":"disabled", "spam":"spam", "expired":"expired", "dashboard_total_active_fonts":"Total active fonts", "dashboard_total_disabled_fonts":"Total disabled fonts", "dashboard_total_downloads_to_all_fonts":"Total downloads to all fonts", "item_name":"Item Name", "value":"Value", "manage_languages_intro_2":"Manage the available content for the selected language. Click on any of the \'Translated Content\' cells to edit the value.", "manage_languages_intro_1":"Select a language to manage or <a href=\'#\' onClick=\'displayAddLanguagePopup(); return false;\'>add a new one here</a>. NOTE Once translated, to set the site default language go to the <a href=\'settings.php\'>site settings</a> area.", "language_key":"Language Key", "default_content":"Default Content", "translated_content":"Translated Content", "no_changes_in_demo_mode":"Error Changes to this section can not be made within demo mode.", "manage_other_languages":"Manage other languages", "no_available_content":"There is no available content.", "select_language":"select language", "add_language":"Add Language", "language_name":"Language Name", "settings_intro":"Click on any of the items within the \"Config Value\" column below to edit", "group":"Group", "config_description":"Config Description", "config_value":"Config Value", "shorturls_filter_results":"Filter results", "user_management_intro":"Double click on any of the users below to edit the account information or <a href=\"#\" onClick=\"displayUserPopup(); return false;\">click here to add a new user</a>", "add_new_user":"Add new user", "username":"Username", "email_address":"Email Address", "account_type":"Account Type", "last_login":"Last Login", "account_status":"Account Status", "password":"Password", "title":"Title", "firstname":"Firstname", "lastname":"Lastname", "enter_user_details":"Enter user details", "your_email_address":"Your Email Address", "use_form_to_contact_support":"Use the form below to contact the administrators of this site directly. Please allow up to 48 hours for a response.", "contact_meta_keywords":"contact, us, fonts, free, more, information, support, installation", "contact_meta_description":"Contact us for support or further information", "contact_page_name":"Contact Us", "please_select_category":"Please select at least 1 category", "please_enter_full_name":"Please enter your full name", "email_address_invalid":"The email address you entered appears to be invalid, please try again", "please_enter_email_address":"Please enter your email address", "category_meta_keywords":"category, free, fonts, browse, download, custom, preview, fontsize, scalable, fonts", "category_meta_description":"Browse over 13,000 free truetype fonts by category.", "browse_meta_keywords":"browse, free, fonts, online, a-z, truetype, download, previews", "browse_meta_description":"Browse a-z of over 13,000 fonts for free online now.", "browsing_fonts_starting_non_alpha":"Browsing fonts starting with non-aplha characters", "browsing_fonts_starting_with":"Browsing fonts starting with", "max_limit_for_ip":"You have reached the maximum permitted downloads for today, please try again tomorrow.", "general_site_error":"There was a general error on the site, please try again later.", "dashboard_total_pending_fonts":"Total font awaiting review/pending", "font_rating":"Font Rating", "update":"update", "wait":"wait", "decline":"decline", "custom_preview_text":"custom preview text", "text_colour":"text colour", "settings":"settings", "submit_font":"Submit font", "top_rated":"Top rated", "font_categories":"categories", "search":"search", "browse":"browse", "page_top":"^ top ^", "contact_us":"contact us", "term_and_conditions":"terms and conditions", "manage_comments":"manage comments", "created_by":"created by", "rated":"rated", "date_created":"Date Created", "status":"Status", "fonts":"Fonts", "enter_category_name_details":"Enter category details", "manage_fonts":"manage fonts", "font_name":"Font Name", "total_downloads":"Total Downloads", "font_designer":"Font Designer", "category_already_in_list":"Category already exists on the system.", "category_details":"Category Details", "are_you_sure_remove_category":"Are you sure you want to remove this category? All fonts linked to this category will have their association permanently removed.", "total_fonts":"Total Fonts", "category_name":"Category Name", "categories_intro":"Manage existing font categories below. NOTE If a category is removed that already has fonts linked to it, the link will permanently be removed.", "add_category":"Add category", "categories":"categories", "font_details":"FREE download", "font_details_meta_description":"Contains alphabet letters and numbers, view font details, character map, customize font and download font pack", "font_details_meta_keywords":"download, rate, details, font, free, character, map, preview", "character_map":"character map", "file_contents":"file contents", "font_comments":"font comments", "leave_comment":"leave comment", "comment_added_allow_24_hours":"Comment added. Allow up to 24 hours for it to appear if it requires approval", "enter_comments_about_font_below":"Post your comment.", "please_enter_valid_email_address":"Please enter a valid email address", "please_enter_valid_email_address":"Please enter a valid email address", "post_comment":"post comment", "comment":"comment", "name":"name", "by":"by", "download":"download", "options":"Options", "filename":"File Name", "filesize":"File Size", "type":"Type", "index_page_name":"Download free fonts", "index_meta_description":"Download free fonts at Gooova Fonts, thousands of fonts are available for your new projects.", "index_meta_keywords":"free, fonts, truetype, download, online, zip, archive, custom, preview, character, map, category, design", "latest_fonts":"Latest fonts", "search_results":"Search results", "search_meta_description":"Search results", "search_meta_keywords":"search, results, fonts, free, online, download", "no_search_results":"No results for the search term -", "please_add_comments":"Please add some comments", "please_enter_the_designer":"Please enter the font designer", "please_enter_font_name":"Please enter the font name", "please_attach_zip_archive":"Please attach the font zip archive", "font_archive_not_zip":"Font archive does not appear to be a zip file", "submit_font_page_name":"Submit font", "submit_font_meta_description":"Submit font", "submit_font_meta_keywords":"submit, font, free, download", "submit_font_intro":"Use the form below to submit your font. Your font should be added to a zip file along with any supporting assets such as your copyright statement. Your font will be sent to the site administrator for review before it appears on the site. Please allow up to 48 hours for it to be validated and appear.", "font_name_submit":"Font Name", "font_designer_submit":"Font Designer", "suggested_categories":"Suggested Categories (hold ctrl to select multiple)", "font_archive_submit":"Font Archive (zip only)", "submit_font_submit":"submit font", "submit_font_thanks":"Submit font thanks", "thanks_for_submitting_font":"Thanks for your submission, please allow 48 hours for it to be reviewed before it will appear on the site.", "tcs_page_name":"Terms and Conditions", "tcs_meta_description":"Terms and conditions", "tcs_meta_keywords":"terms, conditions, rules, fonts, free, download", "main_terms_and_conditions":"By using this site and downloading the fonts, you acknowledged have read and agreed to our terms and conditions. We reserve the right to amend these terms from time to time.<br/><br/><strong>Disclaimer</strong><br/>This disclaimer is a legal agreement between you and this site. By downloading fonts from our site or using them you agree you have read and understood that the font or dingbat copyrights belongs to the designer of the related product. In cases where there are no copyright notices, you need to assume that the font is copyrighted. Use of the fonts/dingbats is at your sole responsibility. We do not take any responsibility and we are not liable for any damage caused through use of the fonts, be it indirect, incidental or consequential damages (including but not limited to damages for loss of business, loss of profits, interruption or similar). To our knowledge, all fonts available on this site are free for distribution. Should you encounter a font that isn\'t, please contact us so that it can be immediately deleted.<br/><br/><strong>Privacy Policy</strong><br/>	Your privacy is an important part of our relationship with you. Protecting your privacy is just one part of our mission to provide you a safe web environment. When you email us, your information will remain confidential. Posts made in our forum are open to public viewing so please do not submit any person information. We do not take any responsibility for such actions, it is your sole responsibility, so post content that will be appropriate and safe to be used on such medium. We, will not share, rent or trade any of your information with any third parties. When you visit our website, we collect some technical information related to your computer and the manner in which you are accessing our site and includes such information as the internet protocol (IP) address of your computer, what operating system your computer is using, what browser software (e.g., Explorer, Netscape or other) your computer is using, and who your Internet service provider is, the Uniform Resource Locator (\'URL\') of the web site from which you just came and the URL to which you go next and certain operating metrics, such as the amount of time you use our website. This general information may be used to help us better understand how our site is viewed and used. We may share some general information about our site with our business partners or the general public. For example, we may share information regarding the daily number of unique users to our site with potential corporate partners or advertising opportunities. This information does not contain any of your personal data that can be used to contact you or identify you.<br/><br/>When we place links or advertising banners to other sites from our website, please note that we do not control the content, practices or privacy policies of any of these other sites. We do not endorse or hold ourselves responsible for the privacy policies or information gathering practices of any other websites, other than sites run by us.<br/><br/>We use the highest security standard available to protect your personally identifiable information while it is in transit to us. All data stored on our servers is protected by a secure \'firewall\' so that no unauthorized use or activity can take place. Although we will make every effort to safeguard your personal information from loss, misuse or alteration by third parties, you should be aware that there is always some risk that thieves may find a way to thwart our security system or that transmissions over the Internet will be intercepted.<br/><br/>We may, from time to time, amend our Privacy Policy. We reserve the right, at our discretion, to change, modify, add or remove portions of our Privacy Policy at any time and from time to time. These changes will be posted for general public view. When you visit our website, you agree to all terms of our privacy policy and our disclaimer. Your continued use of this website constitutes your continued agreement to these terms. If you do not agree with the terms of our Privacy Policy, you should cease using our website.", "top_rated_fonts":"Top Downloads", "top_rated_meta_description":"Browse top rated free fonts", "top_rated_meta_keywords":"top, rated, free, fonts, browse, high, vote, top10", "no_top_rated_fonts":"There are no rated fonts yet.", "download_upper":"DOWNLOAD", "rate_font":"rate font", "pending":"Pending", "page":"Page", "of":"of", "downloads":"downloads", "edit":"edit", "select_option":"- Navigation -", "register":"register", "existing_users":"Login", "go_to_download_queue":"Go to download queue", "most_popular_fonts":"Most Popular Fonts", "login_page_name":"Login", "login_meta_description":"Login to manage your saved fonts", "login_meta_keywords":"login,manage,your,saved,fonts", "Login":"Login", "use_form_to_login_to_your_account":"Use the form below to login to your account.", "your_username":"Your Username", "forgot_password":"forgot password", "username_and_password_is_invalid":"Your username and password are invalid", "your_submitted_fonts_page_name":"Your Fonts", "your_fonts":"your fonts", "your_submitted_fonts":"Your Submitted Fonts", "you_have_not_submitted_any_fonts":"You have not submitted any fonts yet. You can submit new fonts by <a href=\'submit_font.html\'>going here</a>.", "website_url_optional":"Website Url (optional)", "font_license":"Font License", "font":"font", "admin_area":"admin area", "your_account":"Your Account", "dashboard":"Dashboard", "pending_font_approval":"pending font approval", "add_font":"add font", "comments":"comments", "pending_comment_approval":"pending comment approval", "users":"users", "Configuration":"Configuration", "translations":"translations", "system_tools":"system tools", "system_logs":"system logs", "database_browser":"database browser", "server_info":"server info", "plugins":"Plugins", "manage_plugins":"manage plugins", "add_plugin":"add plugin", "support_info":"support info", "quick_overview":"Quick Overview", "font_status":"Font Status", "category":"Category", "dashboard_graph_last_12_months_title_new_fonts":"New Fonts (last 12 months)", "actions":"Actions", "add_to_download_queue":"Add to download queue", "details_upper":"MORE DETAILS", "share_font":"Share Font", "captcha":"Confirm Text", "date_banned":"Date Banned", "ban_type":"Ban Type", "ban_notes":"Ban Notes", "description":"Description", "admin_login":"admin login", "login_to_the_admin_area_below":"Login to the admin area below:", "download_queue_page_name":"Download Queue", "download_queue_meta_description":"Your download queue", "download_queue_meta_keywords":"your,download,queue", "your_download_queue_page_name":"Your Download Queue", "sort_by":"Sort By", "newest":"Newest", "by_font_name_atoz":"By Font Name (a to z)", "by_font_name_ztoa":"By Font Name (z to a)", "by_top_rated":"Top Rated", "most_downloads":"Most Downloads", "default":"Default", "english_content":"English Content", "register_page_name":"Register", "register_meta_description":"Register to manage your saved fonts", "register_meta_keywords":"register,manage,your,saved,fonts", "use_form_to_register_for_an_account":"Please enter your information below to register for an account. Your new account password will be sent to your email address.", "title_mr":"Mr", "title_mrs":"Mrs", "title_miss":"Miss", "title_dr":"Dr", "title_pro":"Pro", "emailAddressConfirm":"Email Address Confirm", "uploaded_fonts":"Uploaded Fonts", "user_name":"User Name", "user_ip":"User IP", "plugin_title":"plugin title", "directory_name":"directory name", "installed":"installed?", "username_must_be_between_6_and_20_characters":"Your username must be between 6 and 20 characters", "register_user_email_subject":"Account details for [[[SITE_NAME]]]", "register_user_email_content":"Dear [[[FIRST_NAME]]],<br/><br/>Your account on [[[SITE_NAME]]] has been created. Use the details below to login to your new account:<br/><br/><strong>Url:</strong> <a href=\'[[[WEB_ROOT]]]\'>[[[WEB_ROOT]]]</a><br/><strong>Username:</strong> [[[USERNAME]]]<br/><strong>Password:</strong> [[[PASSWORD]]]<br/><br/>Feel free to contact us if you need any support with your account.<br/><br/>Regards,<br/>[[[SITE_NAME]]] Admin", "register_complete_page_name":"Registration Completed", "register_complete_meta_description":"Your registration has been completed.", "register_complete_meta_keywords":"registration, completed, font, download, site", "register_account_complete":"Register Account - Complete", "register_complete_sub_title":"Thank you for registering!", "register_complete_main_text":"We\'ve sent an email to your registered email address with your access password. Please check your spam filters to ensure emails from this site get through. ", "register_complete_email_from":"Emails from this site are sent from ", "no_items_in_queue":"There are no items in your download queue.", "other":"other", "forgot_password_page_name":"Forgot Password", "forgot_password_meta_description":"Retrieve your account password.", "forgot_password_meta_keywords":"forgot,password,members,area,fonts", "use_form_to_reset_your_account_password":"Enter your email address below to receive further instructions on how to reset your account password.", "request_reset":"Request a new password", "category_already_exists":"A category with that name already exists in the database.", "email_address_already_exists":"Email address already exists on another account", "failed_captcha":"The captcha text you\'ve entered is incorrect, please try again.", "font_already_exists":"A font with this name already exists", "error_404":"Error 404", "error_404":"Error 404", "error_404":"Error 404", "please_enter_valid_email_address":"Please enter a valid email address", "forgot_password_email_subject":"Password reset instructions for account on [[[SITE_NAME]]]", "forgot_password_email_content":"Dear [[[FIRST_NAME]]],<br/><br/>We\'ve a request to reset your password on [[[SITE_NAME]]]. Follow the url below to set a new account password:<br/><br/><a href=\'[[[WEB_ROOT]]]/forgot_password_reset.[[[PAGE_EXTENSION]]]?u=[[[ACCOUNT_ID]]]&h=[[[RESET_HASH]]]\'>[[[WEB_ROOT]]]/forgot_password_reset.[[[PAGE_EXTENSION]]]?u=[[[ACCOUNT_ID]]]&h=[[[RESET_HASH]]]</a><br/><br/>If you didn\'t request a password reset, just ignore this email and your existing password will continue to work.<br/><br/>Regards,<br/>[[[SITE_NAME]]] Admin", "forgot_password_sent_intro_text":"An email has been sent with further instructions on how to reset your password. Please check your email inbox.", "forgot_password_reset_page_name":"Forgot Password - Reset", "forgot_password_reset_meta_description":"Forgot Password - Reset", "forgot_password_reset_meta_keywords":"forgot,password,manage,your,saved,fonts", "forgot_password_reset":"Forgot Password - Reset", "confirm_password":"Confirm Password", "update_password":"Update Password", "forgot_password_reset_confirm_intro_text":"Your password has been reset. You can now login to the site above.", "your_username_is_invalid":"Your username can only contact alpha numeric and underscores.", "please_enter_your_username":"Please enter your username", "please_enter_your_password":"Please enter your password", "please_enter_your_firstname":"Please enter your firstname", "your_email_address_is_invalid":"Your email address is invalid", "your_email_address_is_invalid":"Your email address is invalid", "your_email_address_is_invalid":"Your email address is invalid", "your_email_address_is_invalid":"Your email address is invalid", "username_already_exists":"Username already exists on another account", "account_not_found":"Account with that email address not found", "account_not_found":"Account with that email address not found", "account_not_found":"Account with that email address not found", "account_not_found":"Account with that email address not found", "your_email_address_confirmation_does_not_match":"Your email address confirmation does not match", "please_enter_your_email_address":"Please enter your email address", "please_enter_your_title":"Please enter your title"
+};
+return l[key.toLowerCase()];
+}    </script>
+    
+    <!-- mark -->
+    <script src="https://font.gooova.com/themes/blue/js/global.js" type="text/javascript"></script>
+    <!-- color picker -->
+    <script src="https://font.gooova.com/js/301a.js" type="text/javascript"></script>
+    
+        <script type="text/javascript">
+        var switchTo5x = true;
+    </script>
+
+    <!-- font mark -->
+    <script>
+                var existingIds = new Array();
+    </script>
+
+    <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=60b4eefbac473600129fbc2b&product=image-share-buttons' async='async'></script>
+
+     <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBV1E12LRR"></script>
+    <script>
+     window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-GBV1E12LRR');
+    </script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/35.4.0/classic/ckeditor.js"></script>
+    
+    
+    <!-- Pixel Code - https://beep.dbelo.com/ -->
+    <script defer src="https://beep.dbelo.com/pixel/qDw7RFV00wmmkEgp2hDVzY0rCLIwIbAF"></script>
+    <!-- END Pixel Code -->
+
+</head>
+
+
+
+<body>
+    <a name="pageTop">
+        <!-- --></a>
+        <div class="mainPageContainer">
+        <div class="pageInnerContainer">
+
+        </div>
+    </div>
+    <div class="clear">
+        <!-- -->
+    </div>
+
+    <div class="toolbarContainer">
+        <div class="toolbarInnerContainer">
+            <!-- toolbar section -->
+
+
+            <div class="page_wrapper">
+                <div class="header">
+                    <div class="width">
+                        <div class="header_inner">
+                            <a title="Back" class="back-logo hidden">
+                                <i class="icon-left"></i>
+                            </a>
+                            <a title="Navbar" class="logo" href="https://font.gooova.com">
+                                 <img src="https://font.gooova.com/themes/blue/images/logo-font.svg" class="logo nav-mobile-compl" alt="https://font.gooova.com"  width="160px" height="32px" title="gooova fonts">
+                                 <img src="https://font.gooova.com/themes/blue/images/logo-round.svg" class="nav-mobile-round" alt=""  width="160px" height="32px" title="gooova fonts">
+                            </a>
+                            <div class="clear-form"><i class="icon-cancel"></i></div>
+                                
+                            <div class="head-menu module-browse">
+                                 <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Top downloads' class="" href="https://font.gooova.com/top_rated/">                                    <i class="fal fa-fire-alt fa-2x icon-color-hot"></i>
+                                </a>
+                            </div>
+                            <div class="head-menu module-hottest">
+                                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Most liked' class="" href="https://font.gooova.com/most-liked/">                                    <i class="fal fa-heart-circle fa-2x icon-color-heart"></i>
+                                </a>
+                            </div>
+                            <div class="head-menu module-categories">
+                                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Least downloaded' class="" href="https://font.gooova.com/least-downloaded/">                                    <i class="fal fa-temperature-frigid fa-2x icon-color-least"></i>
+                                </a>
+                            </div>
+                            <div class="head-menu module-categories">
+                                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Submit font' class="" href="https://font.gooova.com/submit_font.html">
+                                    <i class="fal fa-paper-plane fa-2x"></i>
+                                </a>
+                            </div>
+                                                        <div class="head-menu module-categories">
+                                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Login' class="" href="https://font.gooova.com/login.html">
+                                    <i class="fal fa-user-circle fa-2x"></i>
+                                </a>
+                            </div>
+                            <div class="head-menu module-categories">
+                                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title="register" class="" href="https://font.gooova.com/register.html">
+                                    <i class="fal fa-pen-square fa-2x"></i>
+                                </a>
+                            </div>
+                            
+                            <form class="search-form" method="GET" action="https://font.gooova.com/search-font.html">
+                                <input type="text" maxlength="25" autocomplete="on" placeholder="Search font" name="q" id="searchQuery" value="">
+                                <button type="submit" title="Search button">Search</button>
+                                <div class="head-menu"></div>
+                            </form>
+                            
+                            <div class="head-menu module-categories">
+                                <a target="_blank" data-bs-toggle='tooltip' data-bs-placement='bottom' title="Logos" class="" href="https://logotic.me">
+                                    <i class="fal fa-icons fa-2x fa-bounce" style="color: #ff5b24;"></i>
+
+                                </a>
+                            </div>
+                            
+                            
+                            <div class="head-menu module-categories">
+                                <a target="_blank" data-bs-toggle='tooltip' data-bs-placement='bottom' title="Photos" class="" href="https://www.instagram.com/antonee.lens/">
+                                    <i class="fal fa-camera fa-2x"></i>
+                                </a>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul class="nav-mobile">
+                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Top downloads' class="" href="https://font.gooova.com/top_rated/">                    <i class="fal fa-fire-alt fa-2x icon-color-hot"></i>
+                </a>
+                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Most liked' class="" href="https://font.gooova.com/most-liked/">                    <i class="fal fa-heart-circle fa-2x icon-color-heart"></i>
+                </a>
+                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Least downloaded' class="" href="https://font.gooova.com/least-downloaded/">                    <i class="fal fa-temperature-frigid fa-2x icon-color-least"></i>
+                </a>
+                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Submit font' class="element-hidden" href="https://font.gooova.com/submit_font.html">
+                    <i class="fal fa-paper-plane fa-2x"></i>
+                </a>
+
+                                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title='Login' class="element-hidden" href="https://font.gooova.com/login.html">
+                    <i class="fal fa-user-circle fa-2x"></i>
+                </a>
+                <a data-bs-toggle='tooltip' data-bs-placement='bottom' title="register" class="element-hidden" href="https://font.gooova.com/register.html">
+                    <i class="fal fa-pen-square fa-2x"></i>
+                </a>
+                            </ul>
+        </div>
+    </div>
+    <div class="clear">
+        <!-- -->
+    </div>
+
+
+    <!-- badge -->
+    <a href="https://font.gooova.com/download_queue.html" type="button" class="icon-button" data-bs-toggle="tooltip" data-bs-placement="top" title="Download Pending">
+        <i class="fas fa-bookmark"></i>
+        <span id="totalQueueCount" class="icon-button-badge"></span>
+    </a>
+
+    <div class="mainPageContainer">
+        <div class="pageInnerContainer">
+            <!--div class="app element-hidden">
+                <p>Gooova Fonts now on Google Play. <a href="https://play.google.com/store/apps/details?id=com.font.gooova.app" target="_blank"><span class="badge bg-warning text-dark"> DOWNLOAD NOW</span></a></p>
+            </div>-->
+            
+
+    
+            <!-- category section -->
+            <a name="categoryBarTop"></a>
+            <div id="categoryBar" class="categoryBar element-hidden">
+                <div id="categoryBarInner" class="categoryBarInner">
+
+                    <!-- letters -->
+                    <div class="letterListing">
+                    <div class="tittle-abc"> Alphabetically Organized Fonts:</div>
+                        <div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/num';"><a href='https://font.gooova.com/a-z/num'>#</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/a';"><a href='https://font.gooova.com/a-z/a'>A</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/b';"><a href='https://font.gooova.com/a-z/b'>B</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/c';"><a href='https://font.gooova.com/a-z/c'>C</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/d';"><a href='https://font.gooova.com/a-z/d'>D</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/e';"><a href='https://font.gooova.com/a-z/e'>E</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/f';"><a href='https://font.gooova.com/a-z/f'>F</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/g';"><a href='https://font.gooova.com/a-z/g'>G</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/h';"><a href='https://font.gooova.com/a-z/h'>H</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/i';"><a href='https://font.gooova.com/a-z/i'>I</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/j';"><a href='https://font.gooova.com/a-z/j'>J</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/k';"><a href='https://font.gooova.com/a-z/k'>K</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/l';"><a href='https://font.gooova.com/a-z/l'>L</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/m';"><a href='https://font.gooova.com/a-z/m'>M</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/n';"><a href='https://font.gooova.com/a-z/n'>N</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/o';"><a href='https://font.gooova.com/a-z/o'>O</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/p';"><a href='https://font.gooova.com/a-z/p'>P</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/q';"><a href='https://font.gooova.com/a-z/q'>Q</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/r';"><a href='https://font.gooova.com/a-z/r'>R</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/s';"><a href='https://font.gooova.com/a-z/s'>S</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/t';"><a href='https://font.gooova.com/a-z/t'>T</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/u';"><a href='https://font.gooova.com/a-z/u'>U</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/v';"><a href='https://font.gooova.com/a-z/v'>V</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/w';"><a href='https://font.gooova.com/a-z/w'>W</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/x';"><a href='https://font.gooova.com/a-z/x'>X</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/y';"><a href='https://font.gooova.com/a-z/y'>Y</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/z';"><a href='https://font.gooova.com/a-z/z'>Z</a></div>                        <div class="clear">
+                            <!-- -->
+                        </div>
+                    </div>
+
+                    <!-- categories -->
+                    <div class='categoryLink' onClick="window.location='https://font.gooova.com/c/1/3d';"><a href='https://font.gooova.com/c/1/3d'>3D</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/45/animals';"><a href='https://font.gooova.com/c/45/animals'>Animals</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/60/bitmap-pixel';"><a href='https://font.gooova.com/c/60/bitmap-pixel'>Bitmap/Pixel</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/31/brush';"><a href='https://font.gooova.com/c/31/brush'>Brush</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/26/calligraphy';"><a href='https://font.gooova.com/c/26/calligraphy'>Calligraphy</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/14/cartoon';"><a href='https://font.gooova.com/c/14/cartoon'>Cartoon</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/42/celtic';"><a href='https://font.gooova.com/c/42/celtic'>Celtic</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/80/christmas';"><a href='https://font.gooova.com/c/80/christmas'>Christmas</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/52/compact';"><a href='https://font.gooova.com/c/52/compact'>Compact</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/78/condensed';"><a href='https://font.gooova.com/c/78/condensed'>Condensed</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/56/curly';"><a href='https://font.gooova.com/c/56/curly'>Curly</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/74/cyrillic';"><a href='https://font.gooova.com/c/74/cyrillic'>Cyrillic</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/2/decorative';"><a href='https://font.gooova.com/c/2/decorative'>Decorative</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/44/dingbats';"><a href='https://font.gooova.com/c/44/dingbats'>Dingbats</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/81/display';"><a href='https://font.gooova.com/c/81/display'>Display</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/9/distorted';"><a href='https://font.gooova.com/c/9/distorted'>Distorted</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/17/famous';"><a href='https://font.gooova.com/c/17/famous'>Famous</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/16/fontbats';"><a href='https://font.gooova.com/c/16/fontbats'>Fontbats</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/55/foreign';"><a href='https://font.gooova.com/c/55/foreign'>Foreign</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/33/graffiti';"><a href='https://font.gooova.com/c/33/graffiti'>Graffiti</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/20/grunge-trash';"><a href='https://font.gooova.com/c/20/grunge-trash'>Grunge/Trash</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/6/handwriting';"><a href='https://font.gooova.com/c/6/handwriting'>Handwriting</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/4/heavy';"><a href='https://font.gooova.com/c/4/heavy'>Heavy</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/83/hindi';"><a href='https://font.gooova.com/c/83/hindi'>Hindi</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/32/horror';"><a href='https://font.gooova.com/c/32/horror'>Horror</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/3/initial-caps';"><a href='https://font.gooova.com/c/3/initial-caps'>Initial Caps</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/30/italic';"><a href='https://font.gooova.com/c/30/italic'>Italic</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/85/kids';"><a href='https://font.gooova.com/c/85/kids'>Kids</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/40/lcd';"><a href='https://font.gooova.com/c/40/lcd'>LCD</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/37/medieval';"><a href='https://font.gooova.com/c/37/medieval'>Medieval</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/5/minimalist';"><a href='https://font.gooova.com/c/5/minimalist'>Minimalist</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/82/monospace';"><a href='https://font.gooova.com/c/82/monospace'>Monospace</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/77/movie';"><a href='https://font.gooova.com/c/77/movie'>Movie</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/73/multilingual';"><a href='https://font.gooova.com/c/73/multilingual'>Multilingual</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/11/normal';"><a href='https://font.gooova.com/c/11/normal'>Normal</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/18/old-english';"><a href='https://font.gooova.com/c/18/old-english'>Old English</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/35/oriental';"><a href='https://font.gooova.com/c/35/oriental'>Oriental</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/12/outline';"><a href='https://font.gooova.com/c/12/outline'>Outline</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/69/premium';"><a href='https://font.gooova.com/c/69/premium'>Premium</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/19/retro';"><a href='https://font.gooova.com/c/19/retro'>Retro</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/15/rounded';"><a href='https://font.gooova.com/c/15/rounded'>Rounded</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/21/sans';"><a href='https://font.gooova.com/c/21/sans'>Sans</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/84/school';"><a href='https://font.gooova.com/c/84/school'>School</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/7/scifi';"><a href='https://font.gooova.com/c/7/scifi'>SciFi</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/25/script';"><a href='https://font.gooova.com/c/25/script'>Script</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/29/serif';"><a href='https://font.gooova.com/c/29/serif'>Serif</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/76/signature';"><a href='https://font.gooova.com/c/76/signature'>Signature</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/72/slab-serif';"><a href='https://font.gooova.com/c/72/slab-serif'>Slab Serif</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/70/sport';"><a href='https://font.gooova.com/c/70/sport'>Sport</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/23/square';"><a href='https://font.gooova.com/c/23/square'>Square</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/22/stencil';"><a href='https://font.gooova.com/c/22/stencil'>Stencil</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/75/tattoo';"><a href='https://font.gooova.com/c/75/tattoo'>Tattoo</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/8/typewriter';"><a href='https://font.gooova.com/c/8/typewriter'>Typewriter</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/79/valentine';"><a href='https://font.gooova.com/c/79/valentine'>Valentine</a></div><div class='categoryLink' onClick="window.location='https://font.gooova.com/c/43/wild-west';"><a href='https://font.gooova.com/c/43/wild-west'>Wild West</a></div>                    <div class="clear">
+                        <!-- -->
+                    </div>
+                </div>
+                <div class="clear">
+                    <!-- -->
+                </div>
+            </div>
+
+            <!--amazon-->
+            <!--<div class="row justify-content-center" style="margin: 10px 0 10px 0">
+                <div class="alignleft">
+                 <script type="text/javascript">
+                   	amzn_assoc_ad_type = "banner";
+            	amzn_assoc_marketplace = "amazon";
+            	amzn_assoc_region = "US";
+            	amzn_assoc_placement = "assoc_banner_placement_AssociatesUS";
+            	amzn_assoc_campaigns = "primediscounted";
+            	amzn_assoc_banner_type = "category";
+            	amzn_assoc_isresponsive = "true";
+            	amzn_assoc_banner_id = "0AQQBV0CMTWYV943F002";
+            	amzn_assoc_tracking_id = "gooova-20";
+            	amzn_assoc_linkid = "5f2b8533f2251f4ad6c29920d7388f7d";
+                 </script>
+                 <script src="//z-na.amazon-adsystem.com/widgets/q?ServiceVersion=20070822&Operation=GetScript&ID=OneJS&WS=1"></script>
+                </div>
+            </div>-->
+
+            <!-- select mobile -->
+                <div class="select-box">
+                    <div class="options-container">
+                        <div class='option' onClick="window.location='https://font.gooova.com/c/1/3d';">
+                                    <a href='https://font.gooova.com/c/1/3d'>
+                                        <label for='automobiles'>3D</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/45/animals';">
+                                    <a href='https://font.gooova.com/c/45/animals'>
+                                        <label for='automobiles'>Animals</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/60/bitmap-pixel';">
+                                    <a href='https://font.gooova.com/c/60/bitmap-pixel'>
+                                        <label for='automobiles'>Bitmap/Pixel</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/31/brush';">
+                                    <a href='https://font.gooova.com/c/31/brush'>
+                                        <label for='automobiles'>Brush</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/26/calligraphy';">
+                                    <a href='https://font.gooova.com/c/26/calligraphy'>
+                                        <label for='automobiles'>Calligraphy</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/14/cartoon';">
+                                    <a href='https://font.gooova.com/c/14/cartoon'>
+                                        <label for='automobiles'>Cartoon</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/42/celtic';">
+                                    <a href='https://font.gooova.com/c/42/celtic'>
+                                        <label for='automobiles'>Celtic</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/80/christmas';">
+                                    <a href='https://font.gooova.com/c/80/christmas'>
+                                        <label for='automobiles'>Christmas</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/52/compact';">
+                                    <a href='https://font.gooova.com/c/52/compact'>
+                                        <label for='automobiles'>Compact</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/78/condensed';">
+                                    <a href='https://font.gooova.com/c/78/condensed'>
+                                        <label for='automobiles'>Condensed</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/56/curly';">
+                                    <a href='https://font.gooova.com/c/56/curly'>
+                                        <label for='automobiles'>Curly</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/74/cyrillic';">
+                                    <a href='https://font.gooova.com/c/74/cyrillic'>
+                                        <label for='automobiles'>Cyrillic</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/2/decorative';">
+                                    <a href='https://font.gooova.com/c/2/decorative'>
+                                        <label for='automobiles'>Decorative</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/44/dingbats';">
+                                    <a href='https://font.gooova.com/c/44/dingbats'>
+                                        <label for='automobiles'>Dingbats</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/81/display';">
+                                    <a href='https://font.gooova.com/c/81/display'>
+                                        <label for='automobiles'>Display</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/9/distorted';">
+                                    <a href='https://font.gooova.com/c/9/distorted'>
+                                        <label for='automobiles'>Distorted</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/17/famous';">
+                                    <a href='https://font.gooova.com/c/17/famous'>
+                                        <label for='automobiles'>Famous</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/16/fontbats';">
+                                    <a href='https://font.gooova.com/c/16/fontbats'>
+                                        <label for='automobiles'>Fontbats</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/55/foreign';">
+                                    <a href='https://font.gooova.com/c/55/foreign'>
+                                        <label for='automobiles'>Foreign</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/33/graffiti';">
+                                    <a href='https://font.gooova.com/c/33/graffiti'>
+                                        <label for='automobiles'>Graffiti</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/20/grunge-trash';">
+                                    <a href='https://font.gooova.com/c/20/grunge-trash'>
+                                        <label for='automobiles'>Grunge/Trash</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/6/handwriting';">
+                                    <a href='https://font.gooova.com/c/6/handwriting'>
+                                        <label for='automobiles'>Handwriting</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/4/heavy';">
+                                    <a href='https://font.gooova.com/c/4/heavy'>
+                                        <label for='automobiles'>Heavy</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/83/hindi';">
+                                    <a href='https://font.gooova.com/c/83/hindi'>
+                                        <label for='automobiles'>Hindi</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/32/horror';">
+                                    <a href='https://font.gooova.com/c/32/horror'>
+                                        <label for='automobiles'>Horror</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/3/initial-caps';">
+                                    <a href='https://font.gooova.com/c/3/initial-caps'>
+                                        <label for='automobiles'>Initial Caps</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/30/italic';">
+                                    <a href='https://font.gooova.com/c/30/italic'>
+                                        <label for='automobiles'>Italic</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/85/kids';">
+                                    <a href='https://font.gooova.com/c/85/kids'>
+                                        <label for='automobiles'>Kids</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/40/lcd';">
+                                    <a href='https://font.gooova.com/c/40/lcd'>
+                                        <label for='automobiles'>LCD</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/37/medieval';">
+                                    <a href='https://font.gooova.com/c/37/medieval'>
+                                        <label for='automobiles'>Medieval</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/5/minimalist';">
+                                    <a href='https://font.gooova.com/c/5/minimalist'>
+                                        <label for='automobiles'>Minimalist</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/82/monospace';">
+                                    <a href='https://font.gooova.com/c/82/monospace'>
+                                        <label for='automobiles'>Monospace</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/77/movie';">
+                                    <a href='https://font.gooova.com/c/77/movie'>
+                                        <label for='automobiles'>Movie</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/73/multilingual';">
+                                    <a href='https://font.gooova.com/c/73/multilingual'>
+                                        <label for='automobiles'>Multilingual</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/11/normal';">
+                                    <a href='https://font.gooova.com/c/11/normal'>
+                                        <label for='automobiles'>Normal</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/18/old-english';">
+                                    <a href='https://font.gooova.com/c/18/old-english'>
+                                        <label for='automobiles'>Old English</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/35/oriental';">
+                                    <a href='https://font.gooova.com/c/35/oriental'>
+                                        <label for='automobiles'>Oriental</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/12/outline';">
+                                    <a href='https://font.gooova.com/c/12/outline'>
+                                        <label for='automobiles'>Outline</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/69/premium';">
+                                    <a href='https://font.gooova.com/c/69/premium'>
+                                        <label for='automobiles'>Premium</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/19/retro';">
+                                    <a href='https://font.gooova.com/c/19/retro'>
+                                        <label for='automobiles'>Retro</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/15/rounded';">
+                                    <a href='https://font.gooova.com/c/15/rounded'>
+                                        <label for='automobiles'>Rounded</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/21/sans';">
+                                    <a href='https://font.gooova.com/c/21/sans'>
+                                        <label for='automobiles'>Sans</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/84/school';">
+                                    <a href='https://font.gooova.com/c/84/school'>
+                                        <label for='automobiles'>School</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/7/scifi';">
+                                    <a href='https://font.gooova.com/c/7/scifi'>
+                                        <label for='automobiles'>SciFi</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/25/script';">
+                                    <a href='https://font.gooova.com/c/25/script'>
+                                        <label for='automobiles'>Script</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/29/serif';">
+                                    <a href='https://font.gooova.com/c/29/serif'>
+                                        <label for='automobiles'>Serif</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/76/signature';">
+                                    <a href='https://font.gooova.com/c/76/signature'>
+                                        <label for='automobiles'>Signature</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/72/slab-serif';">
+                                    <a href='https://font.gooova.com/c/72/slab-serif'>
+                                        <label for='automobiles'>Slab Serif</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/70/sport';">
+                                    <a href='https://font.gooova.com/c/70/sport'>
+                                        <label for='automobiles'>Sport</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/23/square';">
+                                    <a href='https://font.gooova.com/c/23/square'>
+                                        <label for='automobiles'>Square</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/22/stencil';">
+                                    <a href='https://font.gooova.com/c/22/stencil'>
+                                        <label for='automobiles'>Stencil</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/75/tattoo';">
+                                    <a href='https://font.gooova.com/c/75/tattoo'>
+                                        <label for='automobiles'>Tattoo</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/8/typewriter';">
+                                    <a href='https://font.gooova.com/c/8/typewriter'>
+                                        <label for='automobiles'>Typewriter</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/79/valentine';">
+                                    <a href='https://font.gooova.com/c/79/valentine'>
+                                        <label for='automobiles'>Valentine</label>
+                                    </a>
+                                </div><div class='option' onClick="window.location='https://font.gooova.com/c/43/wild-west';">
+                                    <a href='https://font.gooova.com/c/43/wild-west'>
+                                        <label for='automobiles'>Wild West</label>
+                                    </a>
+                                </div>                    </div>
+
+                  <div class="selected">
+                    Select a category
+                  </div>
+                </div>
+
+            <div class="clear">
+                <!-- -->
+            </div>
+
+            <!-- browse section -->
+            <a name="browseBarTop"></a>
+            <div id="browseBar" class="categoryBar" style="display:none;">
+                <div class="categoryBarInner">
+                    <!-- letters -->
+                    <div class="letterListing">
+                        <div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/num';"><a href='https://font.gooova.com/a-z/num'>#</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/a';"><a href='https://font.gooova.com/a-z/a'>A</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/b';"><a href='https://font.gooova.com/a-z/b'>B</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/c';"><a href='https://font.gooova.com/a-z/c'>C</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/d';"><a href='https://font.gooova.com/a-z/d'>D</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/e';"><a href='https://font.gooova.com/a-z/e'>E</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/f';"><a href='https://font.gooova.com/a-z/f'>F</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/g';"><a href='https://font.gooova.com/a-z/g'>G</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/h';"><a href='https://font.gooova.com/a-z/h'>H</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/i';"><a href='https://font.gooova.com/a-z/i'>I</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/j';"><a href='https://font.gooova.com/a-z/j'>J</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/k';"><a href='https://font.gooova.com/a-z/k'>K</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/l';"><a href='https://font.gooova.com/a-z/l'>L</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/m';"><a href='https://font.gooova.com/a-z/m'>M</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/n';"><a href='https://font.gooova.com/a-z/n'>N</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/o';"><a href='https://font.gooova.com/a-z/o'>O</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/p';"><a href='https://font.gooova.com/a-z/p'>P</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/q';"><a href='https://font.gooova.com/a-z/q'>Q</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/r';"><a href='https://font.gooova.com/a-z/r'>R</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/s';"><a href='https://font.gooova.com/a-z/s'>S</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/t';"><a href='https://font.gooova.com/a-z/t'>T</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/u';"><a href='https://font.gooova.com/a-z/u'>U</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/v';"><a href='https://font.gooova.com/a-z/v'>V</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/w';"><a href='https://font.gooova.com/a-z/w'>W</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/x';"><a href='https://font.gooova.com/a-z/x'>X</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/y';"><a href='https://font.gooova.com/a-z/y'>Y</a></div><div class='letterLink' onClick="window.location='https://font.gooova.com/a-z/z';"><a href='https://font.gooova.com/a-z/z'>Z</a></div>                        <div class="clear">
+                            <!-- -->
+                        </div>
+                    </div>
+                </div>
+                <div class="clear">
+                    <!-- -->
+                </div>
+            </div>
+            <div class="clear">
+                <!-- -->
+            </div>
+
+            <!-- custom preview section -->
+            <div id="settingsBar" class="settingsBar" style="">
+                <!--esconder panel-->
+                <div class="categoryBarInner">
+                    <!-- options -->
+                    <div class="customPreviewSettings">
+                        
+                        <div class="clear">
+                            <!-- -->
+                        </div>
+                    </div>
+                </div>
+                <div class="clear">
+                    <!-- -->
+                </div>
+            </div>
+            <div class="clear">
+                <!-- -->
+            </div>
+
+            <!-- body section -->
+            <div class="bodyBarWrapper">
+                <div class="mainPageContainer">
+
+                    <!-- there's just some things which are easier with tables!... -->
+                    <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-lg-9 col-md-12 col-sm-12">
+                                    <form class="" method="GET" action="https://font.gooova.com" id="customPreviewForm" name="customPreviewForm" onSubmit="updateCustomPreview(); return false;">
+                                        <div class="row">
+                                            <div class="col-sm-6">
+                                                <div class="input-group mb-3">
+                                                  <input class="form-control" name="customPreviewText" placeholder="custom preview text" id="customPreviewText" type="text" value="" />
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="input-group mb-3">
+                                                    <div id="colorpicker301" class="colorpicker301"></div>
+                                                    <input class="form-control" placeholder="text colour" name="customPreviewTextColour" value="" type="text" id="customPreviewTextColour" size="6">
+
+                                                    <button id="span1" title="Click to choose a background colour" class="btn btn-primary" type="button" style="background-color:#; cursor:pointer;" onClick="javascript:showColorGrid3('customPreviewTextColour','span1');"><i class="fas fa-palette"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="input-group mb-3 d-grid gap-2 col-6 mx-auto">
+                                                    <input class="btn btn-block btn-danger" name="submitPreviewSettings" id="submitPreviewSettings" type="submit" value="update" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                
+                            
+
+
+                                    <!-- <tr> -->
+                                                                            <!-- header ads -->
+                                        <td>
+                                            <div class="leftPageAds">
+                                                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Font  Ironik Vertical vacio -->
+<ins class="adsbygoogle"
+     style="display:inline-block"
+     data-ad-client="ca-pub-3899062769108568"
+     data-ad-slot="3951468081"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>                                            </div>
+                                        </td>
+                                    
+                                    <!-- <td style="width:100%;"> -->
+                                        <div class="mainPageContent">
+	<div id="notfound">
+		<div class="notfound">
+			<div class="notfound-bg">
+				<div></div>
+				<div></div>
+				<div></div>
+			</div>
+			<div class="mb-5">
+				<h1>Oops!</h1>
+				<h2>Error 404 : Page Not Found</h2>
+				<a class="go-back" href="https://font.gooova.com">go back</a>
+			</div>
+
+			<form class="d-flex align-items-center" method="GET" action="https://font.gooova.com/search-font.html">
+                <input class="form-control me-2 col-xs-6" name="q" id="searchQuery" placeholder="Search" type="text">
+                <button class="btn btn-danger col-md-auto" id="submit" type="submit" name="submit" type="submit">search</button>
+            </form>
+
+			<div class="notfound-social mt-5">
+				<a href="https://www.facebook.com/GooovaFonts"><i class="fab fa-facebook-square"></i></a>
+				<a href="https://instagram.com/gooova.fonts"><i class="fab fa-instagram"></i></a>
+			</div>
+		</div>
+	</div>
+
+c
+<!-- </td> -->
+<!-- </tr> -->
+</div><!--  -->
+</div><!-- mainPageConteint -->
+<!-- </div> --><!-- 9 -->
+
+
+<div class="col-lg-3 col-md-12 col-sm-12">
+      <!-- right vertical ads -->
+    <td>
+      <div class="rightPageAds element-hidden">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Font  Ironik Vertical -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:600px"
+     data-ad-client="ca-pub-3899062769108568"
+     data-ad-slot="3951468081"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>      </div>
+    </td>
+  
+  <div class='clear'>	<div class=''>
+		<div class=''>
+			<h1>
+				
+			</h1>
+		</div>
+		<div class='contentLeft'>
+			<h1>
+				Most Popular Fonts
+			</h1>
+		</div>
+		<div class='clear'><!-- --></div>
+	</div><div class='popularSidebar element-hidden'> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/14163/sf-pro-display-font.html'>SF Pro Display Font
+                 <span href='https://font.gooova.com/d/14163/sf-pro-display-font.zip'>
+159443 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='14163' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/14360/qatar-2022-font.html'>Qatar 2022 Font
+                 <span href='https://font.gooova.com/d/14360/qatar-2022-font.zip'>
+152037 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='14360' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/14294/circular-std-font-family.html'>Circular Std Font Family
+                 <span href='https://font.gooova.com/d/14294/circular-std-font-family.zip'>
+124914 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='14294' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/14047/tusker-grotesk-font.html'>Tusker Grotesk Font
+                 <span href='https://font.gooova.com/d/14047/tusker-grotesk-font.zip'>
+108263 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='14047' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/14200/netflix-sans-font.html'>Netflix Sans Font
+                 <span href='https://font.gooova.com/d/14200/netflix-sans-font.zip'>
+82556 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='14200' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/13221/frutiger-lt-std-font.html'>Frutiger LT Std Font
+                 <span href='https://font.gooova.com/d/13221/frutiger-lt-std-font.zip'>
+80545 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='13221' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/14202/airbnb-cereal-font.html'>Airbnb Cereal Font
+                 <span href='https://font.gooova.com/d/14202/airbnb-cereal-font.zip'>
+78325 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='14202' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/13219/tungsten-font.html'>Tungsten Font
+                 <span href='https://font.gooova.com/d/13219/tungsten-font.zip'>
+68806 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='13219' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/13882/yaro-font-family.html'>Yaro Font Family
+                 <span href='https://font.gooova.com/d/13882/yaro-font-family.zip'>
+62694 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='13882' >
+     </div>
+ </ul> <ul>
+             <li>
+                 <a href='https://font.gooova.com/fonts/14268/circular-spotify-text-font.html'>Circular Spotify Text Font
+                 <span href='https://font.gooova.com/d/14268/circular-spotify-text-font.zip'>
+61837 
+<i class='fas fa-arrow-circle-down'></i>
+</span>
+</a>
+               </li>
+     <div id='14268' >
+     </div>
+ </ul></div></div><div class='inlinePageAds'><script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Font Ironik -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-3899062769108568"
+     data-ad-slot="8026444462"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></div><a rel='nofollow' target='_blank' href='https://gooova.com/en/download-over-1000-royalty-free-music-tracks-for-free/'><img src='https://gooova.com/wp-content/uploads/2025/01/royalty-free-music.gif' width='300' height='600' style='display:block; margin:auto;'></a><div class='widget js-sticky-widget element-hidden'><div class='inlinePageAds'><script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Font Ironik -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-3899062769108568"
+     data-ad-slot="8026444462"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></div></div></div><!-- de 3 -->
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+  <div class="footerPageAds element-hidden">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Font Ironik -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-3899062769108568"
+     data-ad-slot="8026444462"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>  </div>
+
+<div class="foot-display">
+  <footer class="page-footer font-small bg-fn-color">
+    <div class="container">
+      <div class="row text-center d-flex justify-content-center pt-5 mb-3">
+        <div class="col-md-2 mb-3">
+          <h6 class="text-uppercase font-weight-bold">
+            <a class="foot-a-color" href="https://font.gooova.com/terms_and_conditions.html">terms and conditions</a>
+          </h6>
+        </div>
+        <div class="col-md-2 mb-3">
+          <h6 class="text-uppercase font-weight-bold">
+            <a class="foot-a-color" href="https://font.gooova.com/contact.html">contact us</a>
+          </h6>
+        </div>
+        <div class="col-md-2 mb-3">
+          <h6 class="text-uppercase font-weight-bold">
+            <a class="foot-a-color" href="https://font.gooova.com/app.php" target="_blank">App Gooova Fonts</a>
+          </h6>
+        </div>
+        <div class="col-md-2 mb-3">
+          <h6 class="text-uppercase font-weight-bold">
+            <a class="foot-a-color" href="https://pixs.gooova.com/" target="_blank">Pixs Gooova</a>
+          </h6>
+        </div>
+        <div class="col-md-2 mb-3">
+          <h6 class="text-uppercase font-weight-bold">
+            <a class="foot-a-color" href="https://www.facebook.com/GooovaFonts/" target="_blank">Fan Page</a>
+          </h6>
+        </div>
+      </div>
+      <hr class="rgba-white-light" style="margin: 0 15%;">
+      <hr class="clearfix d-md-none rgba-white-light" style="margin: 10% 15% 5%;">
+      <div class="row pb-3">
+        <div class="col-md-12">
+          <div class="mb-5 flex-center">
+            <div class="footerSocial">
+              <span class='st_facebook_hcount' displayText='Facebook'></span>
+              <span class='st_twitter_hcount' displayText='Tweet'></span>
+              <span class='st_linkedin_hcount' displayText='LinkedIn'></span>
+              <span class='st_pinterest_hcount' displayText='Pinterest'></span>
+              <span class='st_email_hcount' displayText='Email'></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright text-center py-3 foot-a-color">© 2026 Copyright:
+      <a class="foot-a-color" href="https://font.gooova.com/sitemap.xml"> Sitemap</a> 
+    </div>
+  </footer>
+</div>
+
+    
+    
+    <!--<script type="text/javascript">
+      // Link to the library 
+      // https://github.com/kovart/sticksy
+      var stickyEl = new Sticksy('.js-sticky-widget', {topSpacing: 60})
+      stickyEl.onStateChanged = function (state) {
+        if (state === 'fixed') stickyEl.nodeRef.classList.add('widget--sticky')
+        else stickyEl.nodeRef.classList.remove('widget--sticky')
+      }
+      // Example with fixed top navbar ↓
+      // https://codepen.io/kovart/pen/RwbmQqy
+    </script>-->
+
+  <!-- select mobile -->
+  <script type="text/javascript" src="https://font.gooova.com/themes/blue/js/select-nav.js"></script>
+  <script type="text/javascript">
+  var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+  var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl)
+  })
+
+</script>
+
+<script>
+ClassicEditor
+    .create( document.querySelector( '#font_desc' ), {
+        // ...
+        removePlugins: ['CKFinderUploadAdapter', 'CKFinder', 'EasyImage', 'Image', 'ImageCaption', 'ImageStyle', 'ImageToolbar', 'ImageUpload', 'MediaEmbed'],
+
+        mediaEmbed: {
+            //toolbar: ['mediaEmbed'],
+            previewsInData: true
+        },
+
+        link: {
+            decorators: {
+                openInNewTab: {
+                    mode: 'manual',
+                    label: 'Open in a new tab',
+                    defaultValue: true,         // This option will be selected by default.
+                    attributes: {
+                        target: '_blank',
+                        //rel: 'noopener noreferrer'
+                    }
+                }
+            }
+        }
+    } )
+    .catch( error => {
+                console.error( error );
+            } );
+</script>
+
+<script src="https://font.gooova.com/themes/blue/js/sticksy.min.js"></script>
+<script>
+    var stickyEl = new Sticksy('.js-sticky-widget', {topSpacing: 60})
+    stickyEl.onStateChanged = function (state) {
+      if (state === 'fixed') stickyEl.nodeRef.classList.add('widget--sticky')
+      else stickyEl.nodeRef.classList.remove('widget--sticky')
+    }
+</script>
+
+<script>
+    $('.delete_file').hide();
+    $('#font_file').change(function(event) {
+        let tmppath = URL.createObjectURL(event.target.files[0])
+        $('.image > img').fadeIn('fast').attr('src',tmppath)
+        $('.delete_file').show();
+        $('.choose_file').hide();
+
+        $('.delete_file').click(function() {
+            $('.image > img').fadeIn('fast').attr('src','')
+          $('.delete_file').hide();
+          
+
+        })
+    })
+</script>
+
+  <!-- lee el archivo zip cargado -->
+<script type="text/javascript" src="https://font.gooova.com/admin/assets/scripts/lib/zip.min.js"></script>
+<script type="text/javascript" src="https://font.gooova.com/admin/assets/scripts/demo-read-file.js"></script>
+</body>
+</html>

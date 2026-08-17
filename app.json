@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Winner Walkin",
+    "slug": "winner-walkin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./client/public/favicon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./client/public/favicon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.winnerwalkin.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./client/public/favicon.png",
+        "backgroundColor": "#000000"
+      },
+      "package": "com.winnerwalkin.app"
+    },
+    "web": {
+      "favicon": "./client/public/favicon.png"
+    }
+  }
+}

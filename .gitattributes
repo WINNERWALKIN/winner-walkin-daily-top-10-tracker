@@ -1,0 +1,2 @@
+dist/public/winner-walkin-project.zip filter=lfs diff=lfs merge=lfs -text
+winner-walkin-project.zip filter=lfs diff=lfs merge=lfs -text
